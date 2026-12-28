@@ -21,7 +21,7 @@ jobs:
 
     steps:
       - name: Check out
-              - name: Fetch Morphe template
+      - name: Fetch Morphe template
         uses: actions/checkout@v7
         with:
           repository: MorpheApp/morphe-patches-template
