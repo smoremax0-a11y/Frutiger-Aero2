@@ -21,6 +21,18 @@ jobs:
 
     steps:
       - name: Check out
+              - name: Fetch Morphe template
+        uses: actions/checkout@v7
+        with:
+          repository: MorpheApp/morphe-patches-template
+          path: template
+
+      - name: Add template files
+        run: |
+          rm -rf template/.git template/.github template/patches/src
+          rsync -a --ignore-existing template/ ./
+          rm -rf template
+          test -f patches/src/main/kotlin/app/aero/patches/youtube/theme/FrutigerAeroThemePatch.kt
         uses: actions/checkout@v7
 
       - name: Set up JDK
